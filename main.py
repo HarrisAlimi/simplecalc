@@ -163,8 +163,8 @@ def main():
     import tkinter as tk
     from tkinter import ttk
 
-    root = tk.Tk()
-    root.title("Calculator")
+    root = tk.Tk(className="SimpleCalc")
+    root.title("SimpleCalc")
     root.geometry("700x590")
     root.minsize(360, 515)
     bg, fg, muted, accent = "#202020", "#fafafa", "#bbbbbb", "#76c7f4"
