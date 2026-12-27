@@ -115,23 +115,18 @@ def bases(value):
     return f"DEC   {value}\nHEX   {word:X}\nOCT   {word:o}\nBIN   {word:b}"
 
 
-def show_tools(root, current, use, formatted):
+def show_tools(root, current, use, formatted, mode=None):
     import tkinter as tk
     from tkinter import ttk
 
-    win = tk.Toplevel(root, bg="#111822", padx=12, pady=12)
-    win.title("Calculator tools")
-    book = ttk.Notebook(win)
-    book.pack(fill="both", expand=True)
-
     def page(title):
-        frame = tk.Frame(book, bg="#111822", padx=12, pady=12)
-        book.add(frame, text=title)
+        frame = tk.Frame(root, bg="#202020", padx=10, pady=10)
+        frame.pack(fill="both", expand=True)
         return frame
 
     def label(frame, text):
-        return tk.Label(frame, text=text, bg="#111822", fg="#86eee0",
-                        justify="left", anchor="w", font=("Monospace", 11), wraplength=450)
+        return tk.Label(frame, text=text, bg="#202020", fg="#99d9ff",
+                        justify="left", anchor="w", font=("Monospace", 11), wraplength=330)
 
     def expression(bits):
         frame = page("Programmer" if bits else "Scientific")
@@ -139,7 +134,7 @@ def show_tools(root, current, use, formatted):
                 "Use parentheses, ^ for powers and ans for the main display")
         label(frame, hint).pack(fill="x", pady=6)
         source = tk.StringVar()
-        entry = ttk.Entry(frame, textvariable=source, font=("Monospace", 15), width=36)
+        entry = ttk.Entry(frame, textvariable=source, font=("Monospace", 15), width=16)
         entry.pack(fill="x")
         degrees = tk.BooleanVar(value=True)
         result = label(frame, "")
@@ -151,7 +146,7 @@ def show_tools(root, current, use, formatted):
                 result.config(text=bases(value) if bits else formatted(value))
                 if send:
                     use(D(value), entry.get())
-                    win.destroy()
+
             except (ValueError, ArithmeticError, SyntaxError):
                 result.config(text="Check the expression or range")
 
@@ -160,12 +155,12 @@ def show_tools(root, current, use, formatted):
             refresh()
             entry.focus_set()
 
-        pad = tk.Frame(frame, bg="#111822")
+        pad = tk.Frame(frame, bg="#202020")
         pad.pack(fill="x")
         keys = ("0x 0b 0o << >> & | ^ ~ // % ( )" if bits else
                 "sin( cos( tan( sqrt( ln( log( abs( pct( pi e ans ^ ( )")
         for i, key in enumerate(keys.split()):
-            ttk.Button(pad, text=key, width=6, command=lambda k=key: insert(k)).grid(
+            ttk.Button(pad, text=key, width=4, command=lambda k=key: insert(k)).grid(
                 row=i // 5, column=i % 5, sticky="ew", pady=2)
             pad.columnconfigure(i % 5, weight=1)
         if not bits:
@@ -176,8 +171,9 @@ def show_tools(root, current, use, formatted):
         ttk.Button(frame, text="Use result", command=lambda: refresh(send=True)).pack(pady=8)
         return entry
 
-    first = expression(False)
-    expression(True)
+    if mode != "Converter":
+        expression(mode == "Programmer").focus_set()
+        return
     frame = page("Convert")
     category, start, end = [ttk.Combobox(frame, state="readonly") for _ in range(3)]
     category.config(values=list(UNITS))
@@ -192,7 +188,7 @@ def show_tools(root, current, use, formatted):
             result.config(text=formatted(value) + " " + end.get())
             if send:
                 use(value, amount.get() + " " + start.get() + " → " + end.get())
-                win.destroy()
+
         except (ValueError, ArithmeticError):
             result.config(text="Enter a number")
 
@@ -216,4 +212,4 @@ def show_tools(root, current, use, formatted):
         box.bind("<<ComboboxSelected>>", refresh)
     amount.trace_add("write", refresh)
     reset()
-    first.focus_set()
+    field.focus_set()
