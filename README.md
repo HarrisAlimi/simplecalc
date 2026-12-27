@@ -15,7 +15,7 @@ Run `python3 -m unittest -v` to test the arithmetic without a display.
 
 ## Tools
 
-Open **Tools** and press **Use result** to send a value to the calculator.
+Open the ☰ menu, choose a mode and press **Use result** to send a value to the calculator.
 If an operator is pending, the value becomes its second operand.
 
 - **Scientific** uses normal precedence. Try `sqrt(81) + 2^3` or `ans * (1 + pct(15))`.
@@ -29,8 +29,18 @@ If an operator is pending, the value becomes its second operand.
 ## Daily shortcuts
 
 - Use `200 + 15 % =` to add 15 percent, or `200 × 15 % =` to find 15 percent.
-- M+ and M- add to and subtract from memory. MR recalls it and MC clears it.
-- Double-click a history row to reuse its result. The last 100 calculations
+- M+ and M- add to and subtract from memory. MR recalls it and MC clears it. MS stores the current value.
+- Click a history row to reuse its result. The last 100 calculations
   and memory are discarded on exit.
-- **Copy** or Ctrl+C puts the display on the system clipboard.
+- Clicking the standard display or pressing Ctrl+C puts the display on the system clipboard.
   **Pin** toggles always-on-top where supported by the desktop.
+
+## Window layout
+
+Click the clock or press Ctrl+H in Standard mode to toggle History.
+M⌄ opens Memory in the same panel. Click × to slide the panel closed.
+The panel docks beside the keypad at 644 pixels or wider and overlays it
+in compact windows. Choose Standard from ☰ to return from any tool.
+
+CE clears the current entry while C resets the calculation.
+The second keypad row offers reciprocal, square and square root.
