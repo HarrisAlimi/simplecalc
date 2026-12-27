@@ -72,3 +72,18 @@ class ToolTests(unittest.TestCase):
         self.assertEqual(convert("32", "Temperature", "°F", "°C"), 0)
         self.assertEqual(convert("1", "Data", "GiB", "MiB"), 1024)
         self.assertEqual(convert("1", "Length", "ft", "inch"), 12)
+
+
+class StandardTests(unittest.TestCase):
+    def test_standard_keys(self):
+        for keys, expected in [
+            (["4", "1/x"], "0.25"), (["9", "√x", "x²"], "9"),
+            (["5", "+", "3", "CE", "4", "="], "9"),
+            (["2", "*", "4", "√x", "="], "4"),
+            (["7", "MS", "Escape", "MR"], "7"),
+            (["1/x"], "Cannot divide by zero"), (["-", "3", "√x"], "Invalid input"),
+        ]:
+            calc = Calculator()
+            for key in keys:
+                calc.press(key)
+            self.assertEqual(calc.display, expected)
