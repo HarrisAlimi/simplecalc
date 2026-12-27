@@ -1,6 +1,6 @@
-# Simple Calculator
+# SimpleCalc
 
-A small offline desktop calculator for Python 3 with Tkinter.
+An offline desktop calculator for Python 3.10+ with Tkinter.
 Run `python3 main.py` from this directory in a graphical session.
 
 Click the buttons or use the keyboard. Enter or = gives the result,
@@ -44,3 +44,27 @@ in compact windows. Choose Standard from ☰ to return from any tool.
 
 CE clears the current entry while C resets the calculation.
 The second keypad row offers reciprocal, square and square root.
+
+## Desktop installation
+
+Download and extract the source archive before installing. The shortcuts
+are per user and need no administrator privileges.
+
+- **Bazzite and other Linux desktops** — run `python3 install.py` from
+  the extracted folder. Keep the folder in place. Run the installer again
+  if you move it. Search for **SimpleCalc** or use the desktop shortcut.
+- **Windows** — install Python 3 with Tcl/Tk and the Python launcher or
+  Python on PATH. Double-click `install-windows.cmd`. This copies the
+  app into `%LOCALAPPDATA%\Programs\SimpleCalc` and creates Desktop and
+  Start menu shortcuts via Windows PowerShell. Reinstall to update.
+  Windows installation has not been tested on a Windows desktop.
+
+To uninstall, remove the SimpleCalc shortcuts and installed files. On Linux
+the menu entry is `applications/simplecalc.desktop` and the icon is
+`icons/hicolor/128x128/apps/simplecalc.png` under the user data directory
+(usually `~/.local/share`).
+
+## License
+
+[MIT](LICENSE). SimpleCalc is an independent project. It includes no
+Microsoft source code, logos or artwork.
